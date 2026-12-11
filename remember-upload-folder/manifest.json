@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "上传目录记忆助手",
+  "version": "2.3.0",
+  "description": "按不同网页分别记忆上次上传文件时打开的文件夹，支持 HTTP 与 HTTPS，直接调用系统原生文件选择框。",
+  "permissions": [
+    "storage",
+    "tabs",
+    "nativeMessaging"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "上传目录记忆助手",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content-bridge.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content-main.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtNu47h4W3+UPJzrXKDAmFZfNGKr0XhGGmDEZ9fpWRPPmM6shQaH9FSIeaJGdMLPsGgjTGlKuLZRPk9gj42xUSIgHrIc33GsyUaGn2L9Oi2hwW7DnRNRhQKlCOOmJrqXod8RUw8NFkSDXZAdKLVMoBnl6lGLobOEDBtGpSGG5ku/DmSELgYAazSSNi8DgG80yzGjlvyt5+MCGYpaTLE7zms9TwiyP/itoIP5KH7doolhnsQ7+sMTbexz2964pbKu8SXyf5k2Yc5f2+AuE0pUhFWSPQRoOVgZvJWxEarJB0cUCHx1JjDiKaBiHTz/8eclgT28Dz2w6WPfBMiemwNY3iQIDAQAB"
+}

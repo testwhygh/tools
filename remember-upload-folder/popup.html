@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>上传目录记忆助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="title-group">
+      <img src="icons/icon48.png" alt="" class="logo">
+      <div>
+        <h1>上传目录记忆助手</h1>
+        <p class="subtitle">按页面独立记忆 Windows 上传文件夹</p>
+      </div>
+    </div>
+    <label class="switch" title="全局开启或关闭扩展">
+      <input type="checkbox" id="globalToggle">
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <main class="content">
+    <section class="card" id="nativeStatusCard">
+      <div class="card-header">
+        <span class="card-title">本地助手状态</span>
+        <span class="mode-badge" id="nativeBadge">检测中...</span>
+      </div>
+      <div class="setup-box" id="nativeSetupBox" hidden>
+        <p>请双击运行 <code>native-host\install.bat</code> 完成一键安装，完成后点击下方按钮重新检测。</p>
+        <div class="id-row">
+          <span>无需输入扩展 ID，双击即可完成</span>
+          <button id="recheckNativeBtn" class="mini-btn" type="button">重新检测</button>
+        </div>
+      </div>
+      <div class="connected-row" id="nativeConnectedBox" hidden>
+        <span class="helper-info" id="savedCountText">已记忆 0 个目录</span>
+        <button id="clearAllFoldersBtn" class="text-danger-btn" type="button">全部清空</button>
+      </div>
+    </section>
+
+    <section class="card" id="currentSiteCard">
+      <div class="card-header">
+        <span class="card-title">当前页面</span>
+        <span class="mode-badge" id="modeBadge">—</span>
+      </div>
+
+      <div class="field">
+        <label for="siteRuleSelect">当前站点匹配规则：<strong id="currentOrigin">—</strong></label>
+        <select id="siteRuleSelect">
+          <option value="__default__">跟随全局默认规则</option>
+          <option value="path">域名 + 路径（忽略 ? 参数）</option>
+          <option value="full">完整 URL（包含 ? 参数）</option>
+          <option value="full_hash">完整 URL + 锚点（包含 # 路径）</option>
+          <option value="origin">仅按域名（整站共用同一目录）</option>
+          <option value="disabled">在此站点禁用</option>
+        </select>
+      </div>
+
+      <div class="preview-box" id="previewBox">
+        <div class="preview-row">
+          <span class="preview-label">当前生效的页面标识</span>
+          <code class="preview-val" id="matchKeyPreview">—</code>
+        </div>
+        <div class="preview-row" id="savedFolderRow" hidden>
+          <div class="preview-header-row">
+            <span class="preview-label">已记忆的文件夹</span>
+            <button id="clearCurrentFolderBtn" class="text-danger-btn" type="button" hidden>清除</button>
+          </div>
+          <code class="preview-folder" id="savedFolderPreview">尚未记录</code>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">全局默认设置</span>
+      </div>
+      <div class="field">
+        <label for="defaultGranularitySelect">默认页面匹配粒度</label>
+        <select id="defaultGranularitySelect">
+          <option value="full_hash">完整 URL + 锚点（包含 # 路径，推荐）</option>
+          <option value="full">完整 URL（包含 ? 参数）</option>
+          <option value="path">域名 + 路径（忽略 ? 参数）</option>
+          <option value="origin">仅按域名</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card" id="overridesCard">
+      <div class="card-header">
+        <span class="card-title">自定义站点规则</span>
+        <span class="count-pill" id="overrideCount">0</span>
+      </div>
+      <ul class="override-list" id="overrideList"></ul>
+      <div class="empty-state" id="emptyOverrides">暂无自定义站点规则</div>
+    </section>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

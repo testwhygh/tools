@@ -1,0 +1,7 @@
+# Packaged archives
+*.7z
+
+# Machine-specific generated native messaging manifest & temp files
+remember-upload-folder/native-host/com.ruf.native_host.json
+*.old
+*.tmp
