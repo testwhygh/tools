@@ -31,3 +31,7 @@
 ## 重新编译 `ruf-host.exe`（可选）
 
 安装包中已包含编译好的 `native-host\ruf-host.exe`。如需查看或重新编译源码，可查看 `native-host\ruf-host.cs` 并运行 `native-host\build.bat`（使用 Windows 自带 .NET 编译器）。
+
+## 版本更新记录
+
+查看完整历史变更请见 [CHANGELOG.md](./CHANGELOG.md)。
